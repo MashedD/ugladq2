@@ -552,10 +552,12 @@ void BotAddDeathmatch(edict_t *ent)
 		BotFreeLibrary(lib);
 		return;
 	} //end if*/
-#if defined(WIN32) || defined(_WIN32)
-	AddBotToQueue(ent, gi.cvar("botlib", "gladiator.dll", 0)->string, uinfo);
+#if defined(_WIN64)
+	AddBotToQueue(ent, gi.cvar("botlib", "gladiator_win64.dll", 0)->string, uinfo);
+#elif defined(WIN32) || defined(_WIN32)
+	AddBotToQueue(ent, gi.cvar("botlib", "gladiator_win32.dll", 0)->string, uinfo);
 #else
-	AddBotToQueue(ent, gi.cvar("botlib", "gladi386.so", 0)->string, uinfo);
+	AddBotToQueue(ent, gi.cvar("botlib", "gladiator_lin64.so", 0)->string, uinfo);
 #endif
 } //end of the function AddDeathmatchBot
 //===========================================================================
@@ -579,10 +581,12 @@ void BotBecomeDeathmatch(edict_t *ent)
 	} //end if
 
 	//load the default library
-#if defined(WIN32) || defined(_WIN32)
-	lib = BotUseLibrary(gi.cvar("botlib", "gladiator.dll", 0)->string);
+#if defined(_WIN64)
+	lib = BotUseLibrary(gi.cvar("botlib", "gladiator_win64.dll", 0)->string);
+#elif defined(WIN32) || defined(_WIN32)
+	lib = BotUseLibrary(gi.cvar("botlib", "gladiator_win32.dll", 0)->string);
 #else
-	lib = BotUseLibrary(gi.cvar("botlib", "gladi386.so", 0)->string);
+	lib = BotUseLibrary(gi.cvar("botlib", "gladiator_lin64.so", 0)->string);
 #endif
 	if (!lib)
 	{

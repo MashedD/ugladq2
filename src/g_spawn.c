@@ -847,6 +847,8 @@ void SpawnEntities (char *mapname, char *entities, char *spawnpoint)
 #ifdef BOT
 	//
 	BotInitMuzzleFlashToSoundindex();
+	//unload old map from bot libraries before loading the new one
+	BotLib_BotLoadMap(NULL);
 	//libraries will be loaded when bots are spawned
 	BotSpawn();
 	//let the libraries load the map

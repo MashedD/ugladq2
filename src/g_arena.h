@@ -29,6 +29,7 @@ typedef struct arena_settings_s {
 } arena_settings_t;
 
 void RA2_MoveToArena(edict_t *ent, int arena, qboolean observer);
+void RA2OpenArenaMenu(edict_t *ent);
 void RA2_Init(edict_t *wsent);
 void RA2_CheckRules(void);
 int RA2_NumArenas(void);
