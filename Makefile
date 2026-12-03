@@ -18,7 +18,15 @@ endif
 # Compiler options
 CC=gcc
 #CC=i686-w64-mingw32-gcc
-BASE_CFLAGS=-Dstricmp=strcasecmp -DC_ONLY -D_GNU_SOURCE -m64 -std=gnu99
+BASE_CFLAGS=-Dstricmp=strcasecmp -DC_ONLY -std=gnu99
+
+ifeq ($(CC), i686-w64-mingw32-gcc)
+  BASE_CFLAGS += -m32
+else ifeq ($(CC), x86_64-w64-mingw32-gcc)
+  BASE_CFLAGS += -m64
+else
+  BASE_CFLAGS += -m64
+endif
 
 #use these cflags to optimize it
 CFLAGS=$(BASE_CFLAGS) -O6 -ffast-math -funroll-loops \
@@ -33,12 +41,20 @@ ifeq ($(OSTYPE), Windows)
 else
   ifeq ($(CC), i686-w64-mingw32-gcc)
    SHLIBEXT=x86.dll
+  else ifeq ($(CC), x86_64-w64-mingw32-gcc)
+   SHLIBEXT=x86_64.dll
   else
    SHLIBEXT=x86_64.so
   endif
 endif
 SHLIBCFLAGS=-fPIC
 SHLIBLDFLAGS=-shared
+
+ifeq ($(CC), i686-w64-mingw32-gcc)
+  SHLIBLDFLAGS += -lmsvcrt -lkernel32
+else ifeq ($(CC), x86_64-w64-mingw32-gcc)
+  SHLIBLDFLAGS += -lmsvcrt -lkernel32
+endif
 
 DO_CC=$(CC) $(CFLAGS) $(SHLIBCFLAGS) -o $@ -c $<
 

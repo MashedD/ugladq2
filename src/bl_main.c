@@ -302,8 +302,11 @@ qboolean BotStarted(edict_t *bot)
 
 	//if the bot already started
 	if (botglobals.botstates[DF_ENTCLIENT(bot)].started) return true;
+	//no library yet — bot can't start
+	if (!botglobals.botstates[DF_ENTCLIENT(bot)].library) return false;
 	//get the library the bot uses
 	lib = GetBotLibrary(bot);
+	if (!lib) return false;
 	//if the library is initialized
 	if (lib->funcs.BotLibraryInitialized())
 	{
@@ -337,6 +340,22 @@ void BotLib_BotLoadMap(char *mapname)
 {
 	bot_library_t *lib, *nextlib;
 	int errnum;
+
+	if (!botglobals.firstbotlib) return;
+
+	if (!mapname)
+	{
+		int i;
+		// unload all bot libraries (clean restart for next map)
+		BotUnloadAllLibraries();
+		// deactivate bot states and clear their library pointers
+		for (i = 0; i < game.maxclients; i++)
+		{
+			botglobals.botstates[i].active = false;
+			botglobals.botstates[i].library = NULL;
+		}
+		return;
+	}
 
 	for (lib = botglobals.firstbotlib; lib; lib = nextlib)
 	{
@@ -969,7 +988,8 @@ int BotInitLibrary(bot_library_t *lib)
 	errnum = lib->funcs.BotLoadMap(level.mapname, MAX_MODELINDEXES, modelindexes,
 																MAX_SOUNDINDEXES, soundindexes,
 																MAX_IMAGEINDEXES, imageindexes);
-	if (errnum != BLERR_NOERROR) return false;
+	if (errnum != BLERR_NOERROR)
+		gi.dprintf("BotInitLibrary: BotLoadMap failed (%d), continuing without map\n", errnum);
 #ifdef TOURNEY
 	// Handle the Tourney hook --JKK
 	if((int)hook_enable->value)

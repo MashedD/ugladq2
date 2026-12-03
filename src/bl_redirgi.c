@@ -505,12 +505,6 @@ int Bot_modelindex(char *name)
 	{
 		modelindexes[i] = (char *) newgameimport.TagMalloc(strlen(name) + 1, TAG_LEVEL);
 		strcpy(modelindexes[i], name);
-		//if there's already a bot library loaded
-		if (botglobals.firstbotlib)
-		{
-			//gi.dprintf("WARNING: bot library already loaded when precaching model %s\n", name);
-			BotLib_BotLoadMap(NULL);
-		} //end if
 	} //end if
 	return i;
 } //end of the function Bot_modelindex
@@ -534,12 +528,6 @@ int Bot_soundindex(char *name)
 	{
 		soundindexes[i] = (char *) newgameimport.TagMalloc(strlen(name) + 1, TAG_LEVEL);
 		strcpy(soundindexes[i], name);
-		//if there's already a bot library loaded
-		if (botglobals.firstbotlib)
-		{
-			//gi.dprintf("WARNING: bot library already loaded when precaching sound %s\n", name);
-			BotLib_BotLoadMap(NULL);
-		} //end if
 	} //end if
 	return i;
 } //end of the function Bot_soundindex
@@ -563,12 +551,6 @@ int Bot_imageindex(char *name)
 	{
 		imageindexes[i] = (char *) newgameimport.TagMalloc(strlen(name) + 1, TAG_LEVEL);
 		strcpy(imageindexes[i], name);
-		//if there's already a bot library loaded
-		if (botglobals.firstbotlib)
-		{
-			//gi.dprintf("WARNING: bot library already loaded when precaching image %s\n", name);
-			BotLib_BotLoadMap(NULL);
-		} //end if
 	} //end if
 	return i;
 } //end of the function Bot_imageindex
